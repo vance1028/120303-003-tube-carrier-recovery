@@ -1,0 +1,149 @@
+{
+  "network": {
+    "stations": [
+      {
+        "id": "P",
+        "scan": true,
+        "buffer": 1
+      },
+      {
+        "id": "H",
+        "scan": true,
+        "buffer": 1
+      },
+      {
+        "id": "J",
+        "scan": false
+      },
+      {
+        "id": "L",
+        "scan": true,
+        "buffer": 1
+      },
+      {
+        "id": "D",
+        "scan": true,
+        "buffer": 1
+      },
+      {
+        "id": "W",
+        "scan": true,
+        "buffer": 1
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "J",
+        "directionPool": "pj"
+      },
+      {
+        "from": "J",
+        "to": "H",
+        "directionPool": "main"
+      },
+      {
+        "from": "H",
+        "to": "J",
+        "directionPool": "main"
+      },
+      {
+        "from": "J",
+        "to": "L",
+        "directionPool": "jl"
+      },
+      {
+        "from": "D",
+        "to": "W",
+        "directionPool": "aux"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "id": "d1",
+      "seal": "t1",
+      "from": "P",
+      "to": "H"
+    },
+    {
+      "id": "d2",
+      "seal": "t2",
+      "from": "H",
+      "to": "L"
+    },
+    {
+      "id": "d3",
+      "seal": "t3",
+      "from": "D",
+      "to": "W"
+    }
+  ],
+  "signals": [
+    {
+      "controller": "pj",
+      "boot": "old",
+      "seq": 3,
+      "kind": "scan",
+      "node": "P",
+      "seal": "t1"
+    },
+    {
+      "controller": "main",
+      "boot": "g0",
+      "seq": 1,
+      "kind": "direction-requested",
+      "toward": "H"
+    },
+    {
+      "controller": "pj",
+      "boot": "old",
+      "seq": 4,
+      "kind": "beam",
+      "pool": "pj",
+      "toward": "J"
+    },
+    {
+      "controller": "main",
+      "boot": "g1",
+      "seq": 1,
+      "kind": "boot"
+    },
+    {
+      "controller": "main",
+      "boot": "g0",
+      "seq": 2,
+      "kind": "beam",
+      "pool": "main",
+      "toward": "H"
+    },
+    {
+      "controller": "pj",
+      "boot": "old",
+      "seq": 5,
+      "kind": "direction-ready",
+      "pool": "pj",
+      "toward": "J"
+    }
+  ],
+  "recoveries": [
+    {
+      "id": "r1",
+      "pool": "main",
+      "port": "port-H7",
+      "seal": "t1"
+    }
+  ],
+  "fieldStations": [
+    {
+      "id": "port-H7",
+      "pool": "main",
+      "toward": "H"
+    },
+    {
+      "id": "port-J4",
+      "pool": "pj",
+      "toward": "J"
+    }
+  ]
+}
