@@ -29,6 +29,16 @@
         "id": "W",
         "scan": true,
         "buffer": 1
+      },
+      {
+        "id": "M",
+        "scan": true,
+        "buffer": 1
+      },
+      {
+        "id": "N",
+        "scan": true,
+        "buffer": 1
       }
     ],
     "segments": [
@@ -56,6 +66,21 @@
         "from": "D",
         "to": "W",
         "directionPool": "aux"
+      },
+      {
+        "from": "H",
+        "to": "M",
+        "directionPool": "hm"
+      },
+      {
+        "from": "M",
+        "to": "N",
+        "directionPool": "mn"
+      },
+      {
+        "from": "H",
+        "to": "N",
+        "directionPool": "hn"
       }
     ]
   },
@@ -77,6 +102,18 @@
       "seal": "t3",
       "from": "D",
       "to": "W"
+    },
+    {
+      "id": "d4",
+      "seal": "t4",
+      "from": "P",
+      "to": "N"
+    },
+    {
+      "id": "d5",
+      "seal": "t5",
+      "from": "M",
+      "to": "N"
     }
   ],
   "signals": [
@@ -144,6 +181,23 @@
       "id": "port-J4",
       "pool": "pj",
       "toward": "J"
+    }
+  ],
+  "confirmedStops": [
+    {
+      "node": "H",
+      "seal": "t1",
+      "at": 31
+    },
+    {
+      "node": "M",
+      "seal": "t1",
+      "at": 39
+    },
+    {
+      "node": "P",
+      "seal": "t4",
+      "at": 40
     }
   ]
 }

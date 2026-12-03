@@ -16,6 +16,9 @@ test('现场来件包含用于联调的字段关系', () => {
   assert.equal(input.network.stations.find(row => row.id === 'J').buffer, undefined);
   assert.ok(input.signals.some(row => row.kind === 'beam' && !row.seal));
   assert.ok(input.signals.some(a => input.signals.some(b => a.controller === b.controller && a.seq === b.seq && a.boot !== b.boot)));
+  assert.ok(input.confirmedStops.some(row => row.node === 'M' && row.seal === 't1'));
+  assert.ok(input.requests.filter(row => row.to === 'N').length === 2);
+  assert.ok(segments.some(row => row.from === 'H' && row.to === 'N') && segments.some(row => row.from === 'H' && row.to === 'M'));
 });
 
 test('消息保持资料顺序并原样送达本机接收端', async t => {
