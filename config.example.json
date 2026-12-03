@@ -1,0 +1,21 @@
+{
+  "data": "./inputs.json",
+  "console": { "host": "127.0.0.1", "port": 7100 },
+  "http": { "host": "127.0.0.1", "port": 7101 },
+  "peers": [
+    {
+      "name": "west-controller",
+      "host": "127.0.0.1",
+      "port": 7201,
+      "scopes": ["pj", "main", "hm", "west"],
+      "streams": ["signals", "zoneSignals"]
+    },
+    {
+      "name": "east-controller",
+      "host": "127.0.0.1",
+      "port": 7202,
+      "scopes": ["jl", "hn", "mn", "east"],
+      "streams": ["signals", "zoneSignals"]
+    }
+  ]
+}

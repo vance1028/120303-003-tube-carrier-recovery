@@ -30,3 +30,26 @@
 发出控制或办理送达命令时使用 `op=command`，附请求 `id` 与业务 `data`。终端把收到的原命令写到标准输出，并回复同一 `id` 的 `kind=transport-ack`。该收讫回执仅表示终端收到字节。业务状态、动作结果或实物证明仍以对应现场来件为准。
 
 可把不同时间到达的记录放在一个文件的不同数据流中，也可为各设备进程提供不同资料文件。替身只交换所给来件，不推导设备动作或业务结果。基线测试会启动本机 TCP 及 HTTP。
+
+## 现场调度服务
+
+`src/` 实现了一套不依赖第三方包的现场调度服务。
+
+- `src/topology.mjs`：线路图。同一 `directionPool` 的有向边共用一条可换向物理管段；无 `buffer` 的站点只能经过；BFS 路径搜索会绕开当前离线的管段。
+- `src/epochs.mjs`：消息身份账。身份是 `(scope, boot, seq)`，`boot` 切换后 `seq` 可重用且不串单；旧纪元迟到件留痕但不接入当前发筒。
+- `src/scheduler.mjs`：调度内核（纯逻辑）。封签类事实才能定位/签收，`beam`、`occupied` 无身份只收窄范围；在途载筒按“可能管段集合”做风险锁定，逆向请求不得借用，同向请求仅在协议确认的分隔点越过、且下段有制停位时跟进；支持只出不进回收路径、检修口找回、安全停点与本地续运。
+- `src/peer-client.mjs`：到设备替身的可重连 TCP 客户端，按 offset 分页轮询，断连自动退避重连，命令排队并以 `transport-ack` 收讫。
+- `src/central.mjs`：中心服务。HTTP `POST /feed` 接收 `{stream, record}` 物证，`GET /board` 值班总览；TCP 发令台接收命令并向订阅者推送事件。
+- `src/console.mjs`：区发令台客户端，可独立进程运行，连接状态变化不替代任何物证。
+
+运行端到端演练（许可→脉冲→复位不明→风险锁定→人工找回→续运签收）：
+
+    node tools/demo.mjs
+
+启动中心服务（配置见 `config.example.json`，各设备替身与各区发令台可在不同本地进程运行）：
+
+    node tools/fixture-peer.mjs inputs.json 7201
+    node src/central.mjs config.example.json
+    node src/console.mjs 127.0.0.1 7100 board
+
+发令台命令包括 `request / evaluate / sign / locate / recover / seal-route / exit-only / resume / inspect / board`，在 `console.mjs` 中带用法帮助。
