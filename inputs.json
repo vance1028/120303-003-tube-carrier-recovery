@@ -114,6 +114,13 @@
       "seal": "t5",
       "from": "M",
       "to": "N"
+    },
+    {
+      "id": "d1-next",
+      "seal": "t1",
+      "from": "H",
+      "to": "M",
+      "follows": "d1"
     }
   ],
   "signals": [
