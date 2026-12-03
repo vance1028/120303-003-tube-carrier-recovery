@@ -206,5 +206,85 @@
       "seal": "t4",
       "at": 40
     }
+  ],
+  "controlZones": [
+    {
+      "id": "west",
+      "owns": [
+        "pj",
+        "main",
+        "hm"
+      ],
+      "isolates": [
+        "main-A",
+        "main-B"
+      ]
+    },
+    {
+      "id": "east",
+      "owns": [
+        "jl",
+        "hn",
+        "mn"
+      ],
+      "isolates": [
+        "hn-west",
+        "hn-east"
+      ]
+    }
+  ],
+  "zoneSignals": [
+    {
+      "id": "gw9",
+      "zone": "west",
+      "boot": "w7",
+      "seq": 18,
+      "kind": "permit-ack",
+      "carrier": "t4",
+      "pool": "main"
+    },
+    {
+      "id": "gw10",
+      "zone": "west",
+      "boot": "w7",
+      "seq": 19,
+      "kind": "occupied",
+      "slot": "main-A",
+      "pool": "main"
+    },
+    {
+      "id": "h3",
+      "zone": "east",
+      "boot": "e2",
+      "seq": 44,
+      "kind": "handover",
+      "pool": "hn",
+      "state": "reserved"
+    },
+    {
+      "id": "h4",
+      "zone": "west",
+      "boot": "w7",
+      "seq": 20,
+      "kind": "seal-scan",
+      "carrier": "t1",
+      "node": "H"
+    },
+    {
+      "id": "h5",
+      "zone": "east",
+      "boot": "e3",
+      "seq": 1,
+      "kind": "boot"
+    },
+    {
+      "id": "h6",
+      "zone": "east",
+      "boot": "e2",
+      "seq": 45,
+      "kind": "routed",
+      "pool": "hn",
+      "toward": "N"
+    }
   ]
 }
